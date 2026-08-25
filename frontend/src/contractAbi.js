@@ -1,0 +1,22 @@
+export const CONTRACT_ABI = [
+  "function arbitrator() view returns (address)",
+  "function escrowCount() view returns (uint256)",
+  "function createEscrow(address freelancer,string title,uint256 amount) returns (uint256)",
+  "function fundEscrow(uint256 projectId) payable",
+  "function startWork(uint256 projectId)",
+  "function submitWork(uint256 projectId,string submission)",
+  "function approveAndReleasePayment(uint256 projectId)",
+  "function cancelAndRefund(uint256 projectId)",
+  "function raiseDispute(uint256 projectId)",
+  "function resolveDispute(uint256 projectId,uint8 freelancerSharePercent)",
+  "function getEscrowDetails(uint256 projectId) view returns (tuple(uint256 id,string title,address client,address freelancer,uint256 amount,uint256 deposited,uint8 state,uint256 createdAt,string workSubmission))",
+  "function getContractBalance() view returns (uint256)",
+  "event EscrowCreated(uint256 indexed projectId,address indexed client,address indexed freelancer,uint256 amount,string title)",
+  "event FundsDeposited(uint256 indexed projectId,address indexed client,uint256 amount)",
+  "event WorkStarted(uint256 indexed projectId,address indexed freelancer)",
+  "event WorkSubmitted(uint256 indexed projectId,address indexed freelancer,string submission)",
+  "event PaymentReleased(uint256 indexed projectId,address indexed freelancer,uint256 amount)",
+  "event RefundIssued(uint256 indexed projectId,address indexed client,uint256 amount)",
+  "event DisputeRaised(uint256 indexed projectId,address indexed raisedBy)",
+  "event DisputeResolved(uint256 indexed projectId,uint256 freelancerAmount,uint256 clientAmount)"
+];
